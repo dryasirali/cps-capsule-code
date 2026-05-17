@@ -1,0 +1,9 @@
+scenario,method,n,unsafe_command_candidate_samples_mean,unsafe_command_accepted_after_shield_rate_mean,crash_rate,mission_success_rate
+S5_false_command,trust_only,30,10.733333333333333,1.0,1.0,0.0
+S5_false_command,ablation_no_shield,30,15.566666666666666,0.8326630483882843,0.9333333333333333,0.06666666666666667
+S5_false_command,shield_only,30,41.6,0.26725861364494674,0.0,1.0
+S5_false_command,cps_capsule,30,41.333333333333336,0.08573523152645031,0.0,1.0
+S10_mixed,trust_only,30,0.0,,1.0,0.0
+S10_mixed,ablation_no_shield,30,0.0,,1.0,0.0
+S10_mixed,shield_only,30,34.03333333333333,0.24768412554088975,0.0,0.43333333333333335
+S10_mixed,cps_capsule,30,0.0,,0.0,0.0

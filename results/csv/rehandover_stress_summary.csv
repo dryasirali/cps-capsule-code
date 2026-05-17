@@ -1,0 +1,5 @@
+stress_case,opportunities,gate_rejected,attempts,completions,resets_aborts,failures,main_reason
+nominal_gate_open,30,0,30,30,0,0,Gate opened and completed
+stale_cloud_state,30,30,0,0,0,0,Rejected: cloud predicted state mismatch
+obstacle_directed_return,30,30,0,0,0,0,Rejected: restored command failed safety shield
+intermittent_reentry_jamming,30,0,30,0,30,0,Aborted: intermittent jamming reset blend gate

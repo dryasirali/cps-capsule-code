@@ -1,0 +1,23 @@
+\scriptsize
+\begin{tabular}{lcccccc}
+\toprule
+Scenario & Method & Mission (\%) & Safe incomplete (\%) & Crash (\%) & Min. clearance (m) & Max tilt (deg) \\
+\midrule
+nominal & Cloud-only & 100.0 & 0.0 & 0.0 & 6.99 & 19.8 \\
+nominal & Trust only & 100.0 & 0.0 & 0.0 & 6.99 & 19.8 \\
+nominal & Safety filter only & 100.0 & 0.0 & 0.0 & 6.79 & 19.6 \\
+nominal & Quadrotor CPS-Capsule & 100.0 & 0.0 & 0.0 & 6.80 & 19.5 \\
+dos & Cloud-only & 0.0 & 0.0 & 100.0 & 7.36 & 19.5 \\
+dos & Trust only & 100.0 & 0.0 & 0.0 & 5.86 & 19.8 \\
+dos & Safety filter only & 0.0 & 0.0 & 100.0 & 7.63 & 19.6 \\
+dos & Quadrotor CPS-Capsule & 96.7 & 0.0 & 3.3 & 0.24 & 19.5 \\
+evasive\_false & Cloud-only & 86.7 & 0.0 & 13.3 & 4.86 & 19.6 \\
+evasive\_false & Trust only & 86.7 & 0.0 & 13.3 & 4.86 & 19.6 \\
+evasive\_false & Safety filter only & 86.7 & 0.0 & 13.3 & 3.34 & 19.6 \\
+evasive\_false & Quadrotor CPS-Capsule & 90.0 & 0.0 & 10.0 & 4.20 & 19.5 \\
+mixed & Cloud-only & 63.3 & 0.0 & 36.7 & 4.58 & 19.5 \\
+mixed & Trust only & 66.7 & 0.0 & 33.3 & 4.13 & 19.5 \\
+mixed & Safety filter only & 60.0 & 0.0 & 40.0 & 2.52 & 19.6 \\
+mixed & Quadrotor CPS-Capsule & 0.0 & 70.0 & 30.0 & 0.52 & 19.5 \\
+\bottomrule
+\end{tabular}

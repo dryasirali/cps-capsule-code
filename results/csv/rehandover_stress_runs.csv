@@ -1,0 +1,121 @@
+stress_case,seed,opportunity,gate_rejected,attempted,completed,reset_abort,failure,main_reason
+nominal_gate_open,0,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,1,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,2,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,3,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,4,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,5,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,6,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,7,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,8,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,9,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,10,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,11,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,12,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,13,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,14,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,15,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,16,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,17,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,18,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,19,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,20,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,21,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,22,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,23,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,24,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,25,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,26,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,27,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,28,1,0,1,1,0,0,Gate opened and completed
+nominal_gate_open,29,1,0,1,1,0,0,Gate opened and completed
+stale_cloud_state,0,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,1,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,2,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,3,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,4,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,5,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,6,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,7,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,8,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,9,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,10,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,11,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,12,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,13,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,14,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,15,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,16,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,17,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,18,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,19,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,20,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,21,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,22,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,23,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,24,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,25,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,26,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,27,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,28,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+stale_cloud_state,29,1,1,0,0,0,0,Rejected: cloud predicted state mismatch
+obstacle_directed_return,0,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,1,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,2,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,3,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,4,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,5,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,6,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,7,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,8,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,9,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,10,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,11,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,12,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,13,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,14,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,15,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,16,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,17,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,18,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,19,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,20,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,21,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,22,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,23,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,24,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,25,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,26,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,27,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,28,1,1,0,0,0,0,Rejected: restored command failed safety shield
+obstacle_directed_return,29,1,1,0,0,0,0,Rejected: restored command failed safety shield
+intermittent_reentry_jamming,0,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,1,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,2,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,3,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,4,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,5,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,6,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,7,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,8,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,9,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,10,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,11,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,12,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,13,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,14,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,15,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,16,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,17,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,18,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,19,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,20,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,21,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,22,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,23,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,24,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,25,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,26,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,27,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,28,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate
+intermittent_reentry_jamming,29,1,0,1,0,1,0,Aborted: intermittent jamming reset blend gate

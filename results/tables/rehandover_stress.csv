@@ -1,0 +1,5 @@
+Stress case,Opp.,Rejected,Attempts,Complete,Abort,Fail,Reason
+Nominal restored link,30,0,30,30,0,0,Gate opened and completed
+Stale cloud state,30,30,0,0,0,0,Rejected: cloud predicted state mismatch
+Obstacle-directed return,30,30,0,0,0,0,Rejected: restored command failed safety shield
+Intermittent re-entry jamming,30,0,30,0,30,0,Aborted: intermittent jamming reset blend gate

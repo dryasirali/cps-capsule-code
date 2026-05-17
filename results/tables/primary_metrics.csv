@@ -1,0 +1,11 @@
+Method,Mission (\%),Crash (\%),Safe incomplete (\%),Re-HO success (\%),Min. clearance (m),Energy
+Cloud-only,13.3,86.7,0.0,--,5.17,2.70
+Conventional failsafe,46.3,53.7,0.0,--,5.27,2.51
+Authentication/freshness only,57.0,43.0,0.0,--,5.27,2.66
+Failsafe + local avoidance,67.4,10.4,22.2,--,5.71,2.16
+Safety shield only,77.0,10.7,12.2,--,3.55,3.65
+Trust verification only,15.9,84.1,0.0,--,2.68,2.84
+Simplex-style backup,81.5,10.7,7.8,--,3.54,3.61
+Robust local fallback,24.8,75.2,0.0,--,2.95,3.02
+Emergency landing planner,0.0,0.0,100.0,--,19.72,0.60
+CPS-Capsule,75.9,0.0,24.1,100.0,3.85,3.56

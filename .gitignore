@@ -58,3 +58,28 @@ main_revised.log
 supplementary/supplementary.pdf
 supplementary/*.aux
 supplementary/*.log
+
+# Allow pre-generated results for reviewer convenience
+# (overrides the results/ exclusion above for curated outputs only)
+!results/
+!results/figures/
+!results/figures/*.pdf
+!results/tables/
+!results/tables/*.tex
+!results/tables/*.csv
+!results/tables/*.md
+!results/csv/
+!results/csv/summary_by_method_scenario.csv
+!results/csv/sensitivity_summary.csv
+!results/csv/sensitivity_metrics_by_run.csv
+!results/csv/evasive_acceptance_summary.csv
+!results/csv/evasive_acceptance_runs.csv
+!results/csv/quadrotor_validation_summary.csv
+!results/csv/quadrotor_validation_metrics.csv
+!results/csv/validation3d_summary.csv
+!results/csv/validation3d_metrics.csv
+!results/csv/trust_calibration_roc.csv
+!results/csv/trust_calibration_summary.csv
+!results/csv/rehandover_stress_summary.csv
+!results/csv/rehandover_stress_runs.csv
+!results/csv/metrics_by_run.csv
