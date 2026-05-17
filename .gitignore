@@ -43,12 +43,11 @@ Thumbs.db
 *.swp
 *~
 
-# LaTeX paper review/debug images, stray copies, and compiled PDFs
-paper_latex/*/appendices_complete.tex
-paper_latex/**/*.png
-paper_latex/**/*.ppm
-paper_latex/**/main.pdf
-paper_latex/**/supplementary.pdf
+# Paper LaTeX source — submitted separately to ScholarOne, not for code repo
+paper_latex/
+
+# Supplementary LaTeX — submitted separately
+supplementary/
 
 # Submission planning documents (internal, not for anonymous repo)
 submission_plan.*
