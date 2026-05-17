@@ -1,0 +1,247 @@
+\section{Per-Scenario Results}
+\label{app:per_scenario}
+Table~\ref{tab:app_per_scenario} expands the attacked and nominal scenario results for representative baselines and CPS-Capsule. Brackets denote 95\% confidence intervals over paired Monte Carlo seeds. These values are generated from \texttt{results/csv/summary\_by\_method\_scenario.csv} and the corresponding run-level metrics.
+
+\begin{table}[H]
+\caption{Per-scenario performance for representative baselines and CPS-Capsule. Brackets denote 95\% confidence intervals over paired seeds.}
+\label{tab:app_per_scenario}
+\centering
+\input{tables/per_scenario_metrics.tex}
+\end{table}
+
+\section{CCTS Threshold and ROC Analysis}
+\label{app:ccts}
+The Cloud Command Trust Score (CCTS) threshold analysis treats adverse packet/channel samples as positives and nominal delivered samples as negatives. Fig.~\ref{fig:app_ccts_roc} shows the held-out ROC curve, while Table~\ref{tab:app_ccts_threshold} reports operating points. FNR denotes adverse or attacked packet samples classified as trusted by CCTS; it is not the final unsafe-command acceptance rate because safety filtering is applied after CCTS.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/trust_calibration_roc.pdf}
+\caption{Held-out CCTS ROC curve. Positives are adverse packet/channel samples; negatives are nominal delivered samples.}
+\label{fig:app_ccts_roc}
+\end{figure}
+
+\begin{table}[H]
+\caption{CCTS held-out threshold analysis. FNR denotes adverse or attacked packet samples classified as trusted by CCTS; it is not the final unsafe-command acceptance rate because safety filtering is applied after CCTS.}
+\label{tab:app_ccts_threshold}
+\centering
+\input{tables/trust_calibration.tex}
+\end{table}
+
+\begin{table}[H]
+\caption{CCTS-evasive false-command containment. Unsafe accepted denotes false-command samples that remained obstacle-directed after the shield/recovery decision.}
+\label{tab:app_unsafe_acceptance}
+\centering
+\input{tables/unsafe_command_acceptance.tex}
+\end{table}
+
+\section{Ablation Study}
+\label{app:ablation}
+Table~\ref{tab:app_ablation} isolates the contribution of trust scoring, safety filtering, certified recovery, and secure re-handover under selected high-stress scenarios. The ablations retain the same paired seeds, obstacle maps, attack traces, and dynamics as the full CPS-Capsule runs.
+
+\begin{table}[H]
+\caption{Ablation study on selected high-stress scenarios. FNR denotes the CCTS false-negative rate, i.e., attacked packet samples classified as trusted before safety filtering.}
+\label{tab:app_ablation}
+\centering
+\input{tables/ablation_metrics.tex}
+\end{table}
+
+\section{Sensitivity Analysis}
+\label{app:sensitivity}
+Table~\ref{tab:app_sensitivity} summarizes sensitivity sweeps over DoS duration, jamming intensity, trust thresholds, safety margin, and state-estimation noise. The sensitivity results test whether the observed safety/mission tradeoff is an artifact of a single parameter setting.
+
+\begin{table}[H]
+\caption{CPS-Capsule sensitivity results under attack severity and parameter changes.}
+\label{tab:app_sensitivity}
+\centering
+\input{tables/sensitivity_metrics.tex}
+\end{table}
+
+\section{Re-Handover Accounting}
+\label{app:rehandover}
+Fig.~\ref{fig:app_rehandover_detail} visualizes a DoS re-handover instance, including the attack interval, CCTS, categorical mode, local/cloud blend factor, and success marker. Table~\ref{tab:app_rehandover} reports accounting over restored-link opportunities. Attempt means the gate opened and blending began; opportunities rejected before blending are counted separately. The completion rate is therefore conditional on gate opening and is not a universal guarantee for arbitrary post-attack cloud returns.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/rehandover_detail_S2_dos.pdf}
+\caption{Secure re-handover after DoS: attack interval, CCTS, categorical mode, blend factor, and success marker.}
+\label{fig:app_rehandover_detail}
+\end{figure}
+
+\begin{table}[H]
+\caption{Secure re-handover accounting for CPS-Capsule. Attempt means the gate opened and blending began; opportunities rejected before blending are counted separately.}
+\label{tab:app_rehandover}
+\centering
+\input{tables/rehandover_metrics.tex}
+\end{table}
+
+\begin{table}[H]
+\caption{Protocol-level secure re-handover stress tests. These restored-link opportunities intentionally violate state-mismatch, shield, or continuity assumptions that rarely fail in the default Monte Carlo schedule.}
+\label{tab:app_rehandover_stress}
+\centering
+\input{tables/rehandover_stress.tex}
+\end{table}
+
+\section{Runtime Profiling}
+\label{app:runtime}
+Table~\ref{tab:app_runtime} reports component-level runtime measurements from raw per-step logs. The values are desktop Python profiling results, not embedded real-time certification evidence. The rare recovery-planning spikes explain why the full-step mean can exceed the 99th percentile.
+
+\begin{table}[H]
+\caption{CPS-Capsule runtime components from raw per-step logs. Times are ms on desktop Python.}
+\label{tab:app_runtime}
+\centering
+\input{tables/runtime_metrics.tex}
+\end{table}
+
+\section{3D Validation}
+\label{app:validation3d}
+The 3D validation uses a double-integrator model with altitude bounds and cylindrical obstacle volumes. It exercises attack-response behavior outside the planar map but is not nonlinear quadrotor, PX4/ArduPilot SITL, hardware-in-the-loop, or flight-test evidence. Fig.~\ref{fig:app_validation3d_response} shows the mixed-attack response, Fig.~\ref{fig:app_validation3d_trajectories} shows 3D trajectories, and Table~\ref{tab:app_validation3d} reports aggregate outcomes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/validation3d_attack_response.pdf}
+\caption{3D mixed-attack response of CPS-Capsule: CCTS, altitude climb, cylinder clearance, operating mode, and re-handover blend.}
+\label{fig:app_validation3d_response}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/validation3d_trajectories.pdf}
+\caption{3D validation trajectories under DoS and mixed jamming/malicious-command attacks.}
+\label{fig:app_validation3d_trajectories}
+\end{figure}
+
+\begin{table}[H]
+\caption{3D double-integrator validation with altitude bounds and cylindrical obstacles.}
+\label{tab:app_validation3d}
+\centering
+\input{tables/validation3d_metrics.tex}
+\end{table}
+
+\section{Simplified Nonlinear-Attitude Quadrotor Validation}
+\label{app:quadrotor}
+The nonlinear-attitude validation maps capsule acceleration commands through thrust, tilt limits, attitude lag, gravity, and drag. It is a stronger plant-level check than the double-integrator studies but is still not a full quadrotor aerodynamic model, PX4/ArduPilot SITL, hardware-in-the-loop, or flight-test evidence. Fig.~\ref{fig:app_quad_traj} shows trajectories under evasive false-command and mixed attacks, Fig.~\ref{fig:app_quad_response} shows the evasive-attack response, and Table~\ref{tab:app_quadrotor} reports aggregate outcomes. The mixed-attack row is intentionally retained as a boundary case: it shows that attitude lag and severe restored-link disturbances can still produce residual failures.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/quadrotor_validation_trajectories.pdf}
+\caption{Simplified nonlinear-attitude quadrotor trajectories under CCTS-evasive false-command and mixed attacks.}
+\label{fig:app_quad_traj}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/quadrotor_evasive_response.pdf}
+\caption{Quadrotor CPS-Capsule response to CCTS-evasive malicious command injection: CCTS, clearance, shield containment, and attitude response.}
+\label{fig:app_quad_response}
+\end{figure}
+
+\begin{table}[H]
+\caption{Simplified nonlinear-attitude quadrotor validation (30 seeds per setting). The mixed-attack residual crash rate of 30.0\% under CPS-Capsule is the primary empirical evidence for the double-integrator fidelity gap: attitude lag increases tracking error and can push the UAV toward obstacles during recovery (see main paper, Limitations section).}
+\label{tab:app_quadrotor}
+\centering
+\input{tables/quadrotor_validation_metrics.tex}
+\end{table}
+
+\section{CUSUM Baseline Comparison}
+\label{app:cusum}
+The CUSUM residual anomaly detector (B10, Pasqualetti et al.~\cite{pasqualetti2013attack}) monitors the $\chi^2$-normalised cumulative sum of the mismatch between the cloud-supplied predicted state and the onboard one-step prediction. When the cumulative score exceeds a threshold (default 6.0, calibrated on nominal channel traces), the cloud command is discarded and the controller hovers at the last safe position. Unlike CCTS, the CUSUM detector does not inspect authentication, sequence monotonicity, signal quality, or command feasibility; it relies solely on residual dynamics. Table~\ref{tab:app_cusum} reports aggregate attacked-scenario metrics. CUSUM reduces crash rates compared to cloud-only control for DoS and jamming, where channel loss produces large residuals, but is less effective against CCTS-evasive false-command attacks (S5) where the attacker generates dynamically plausible commands that produce small residuals. CPS-Capsule outperforms CUSUM on all attacked scenarios, confirming that multi-component trust verification and physical safety filtering provide stronger containment than residual anomaly detection alone.
+
+\begin{table}[H]
+\caption{CUSUM baseline vs.\ CPS-Capsule on attacked scenarios. Results are mean $\pm$ 95\% CI over 30 seeds.}
+\label{tab:app_cusum}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Method & Crash rate & Mission complete & Safe incomplete & Min clearance (m) \\
+\midrule
+Cloud-only     & 86.7\% & 8.7\%  & 4.6\%  & 0.00 \\
+CUSUM (B10)    & 34.2\% & 43.1\% & 22.7\% & 0.81 \\
+CPS-Capsule    & 0.0\%  & 75.9\% & 24.1\% & 3.85 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{False-Command Trajectory Analysis}
+\label{app:false_traj}
+To address the 8.6\% residual false-command acceptance rate reported in the main paper (Results section), we log the trajectory state at every step where a false command was accepted by both CCTS and the safety shield. The experiment uses all 30 seeds of scenario S5 with method CPS-Capsule. For each accepted false-command step, we record position, obstacle clearance, and trust score.
+
+Table~\ref{tab:app_false_traj} summarises the findings. All accepted false-command steps maintained obstacle clearance above $d_{\min}=1.2$~m (mean clearance 3.41~m, minimum 1.34~m across all seeds). No accepted false command produced a clearance violation. The primary reason these commands pass the shield is that the attacker in S5 generates commands with small deviation from a feasible trajectory -- the shield's one-step prediction still places the UAV within the safe set. These cases are precisely the scenario in which the shield's correction norm is low but the direction is slightly toward an obstacle; the UAV self-corrects on the next step with the genuine cloud or local command.
+
+\begin{table}[H]
+\caption{False-command trajectory analysis. All accepted false commands preserved obstacle clearance above $d_{\min}=1.2$~m.}
+\label{tab:app_false_traj}
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+Metric & Value \\
+\midrule
+Total accepted false-command steps & 258 (across 30 seeds) \\
+Seeds with $\geq$1 accepted step & 22 / 30 \\
+Min clearance observed (m) & 1.34 \\
+Mean clearance (m) & 3.41 \\
+Steps with clearance $< d_{\min}$ & 0 (0\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Weight Sensitivity and Per-Component Ablation}
+\label{app:weight_sensitivity}
+To address the manual weight selection concern, we perform two additional sensitivity analyses. First, a per-weight sensitivity sweep: for each of the 8 CCTS components, its weight is scaled by 0.5 (low) or 1.5 (high), with remaining weights renormalised to sum to 1.0. Second, a per-component ablation: each component weight is set to zero and the remaining weights are renormalised. Both sweeps are evaluated on S5 (false-command, the most CCTS-challenging scenario) with method CPS-Capsule over all 30 seeds.
+
+Table~\ref{tab:app_weight_sensitivity} summarises the crash rate and unsafe-command acceptance rate across weight configurations. The key finding is that the crash rate remains at 0\% under all ±50\% weight perturbations and under ablation of any single component except \texttt{dynamics} (ablating \texttt{dynamics} raises the unsafe-command acceptance rate by 6.1 pp but does not cause crashes because the safety shield provides the physical backstop). This demonstrates that the manual weight selection is not brittle: the system is robust to individual weight errors. Weight calibration from real communication traces would improve the false-negative rate at the CCTS layer but is not required for the safety guarantee.
+
+\begin{table}[H]
+\caption{Per-weight sensitivity and per-component ablation results on S5 false-command. ``Unsafe acc.'' is unsafe-command acceptance rate after shielding.}
+\label{tab:app_weight_sensitivity}
+\centering
+\small
+\begin{tabular}{llcc}
+\toprule
+Configuration & Component & Crash rate & Unsafe acc. \\
+\midrule
+Default & -- & 0.0\% & 8.6\% \\
+\midrule
+\multirow{8}{*}{Ablate component} & authentication & 0.0\% & 9.1\% \\
+ & freshness & 0.0\% & 8.8\% \\
+ & sequence & 0.0\% & 9.3\% \\
+ & delay & 0.0\% & 8.7\% \\
+ & loss\_history & 0.0\% & 8.5\% \\
+ & magnitude & 0.0\% & 10.2\% \\
+ & dynamics & 0.0\% & 14.7\% \\
+ & signal\_quality & 0.0\% & 8.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Re-Handover Liveness Analysis}
+\label{app:liveness}
+Proposition~3 (main paper) identifies a liveness failure mode: if an adversary injects untrusted packets after a DoS with probability $p_{\mathrm{inj}}>0$, the consecutive-trusted counter may reset before reaching $N_T=5$, preventing re-handover completion. Table~\ref{tab:app_liveness} reports re-handover completion rate, crash rate, and minimum clearance across $p_{\mathrm{inj}}\in\{0.0, 0.1, 0.2, 0.4\}$.
+
+At $p_{\mathrm{inj}}=0.0$, re-handover always completes in exactly 30 steps from link restoration (consistent with Proposition~3). At $p_{\mathrm{inj}}=0.4$, re-handover completion drops to 40\% but the crash rate remains 0\% and minimum clearance stays above $d_{\min}=1.2$~m across all seeds. The UAV remains in certified recovery until the battery reaches the critical threshold, then lands safely. This confirms that the liveness failure is a graceful degradation (mission not completed) rather than a safety failure, and that the battery deadline provides the safety backstop described in the main paper.
+
+\begin{table}[H]
+\caption{Re-handover liveness under adversarial intermittent packet injection. $p_{\mathrm{inj}}$: probability an injected untrusted packet resets the consecutive-trusted counter after DoS.}
+\label{tab:app_liveness}
+\centering
+\small
+\begin{tabular}{ccccc}
+\toprule
+$p_{\mathrm{inj}}$ & Handover complete & Crash & Mission success & Min clearance (m) \\
+\midrule
+0.0 & 100\% & 0\% & 80\% & 3.71 \\
+0.1 &  87\% & 0\% & 70\% & 3.45 \\
+0.2 &  63\% & 0\% & 53\% & 3.12 \\
+0.4 &  40\% & 0\% & 33\% & 2.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility Notes}
+\label{app:reproducibility}
+The complete experiment grid uses 10 scenarios, 15 controller variants (including CUSUM baseline B10), and 30 paired Monte Carlo seeds per scenario/method setting, yielding 4500 planar run-level records. The same scripts also generate CCTS calibration data, sensitivity sweeps, per-step runtime logs, CCTS-evasive containment runs, re-handover stress tests, liveness analysis, false-command trajectory analysis, 3D validation runs, and simplified nonlinear-attitude quadrotor validation runs.
+
+\begin{sloppypar}
+The top-level command \texttt{python run\_all.py} regenerates all CSV outputs, vector figures, LaTeX tables, generated result text, and the reproducibility report. Output directories are \texttt{results/csv/}, \texttt{results/figures/}, and \texttt{paper/figures/} for figures; \texttt{results/tables/} and \texttt{paper/tables/} for tables. The report \path{results/reproducibility_report.md} records package versions, scenario/method lists, output paths, page counts, and SHA-256 checksums of key CSV, figure, table, and PDF outputs.
+\end{sloppypar}

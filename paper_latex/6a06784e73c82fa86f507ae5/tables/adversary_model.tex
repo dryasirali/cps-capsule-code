@@ -1,0 +1,14 @@
+\resizebox{\linewidth}{!}{%
+\scriptsize
+\begin{tabular}{p{0.10\textwidth}p{0.16\textwidth}p{0.13\textwidth}p{0.22\textwidth}p{0.19\textwidth}}
+\toprule
+Class & Capability & Property & Capsule observable & Residual risk \\
+\midrule
+DoS/outage & Drop cloud packets over bounded intervals & Availability & $m_k=\varnothing$, loss history, low $\sigma_k$ & Long outages may force safe recovery/timeout \\
+Jamming & Increase loss, delay, jitter, and reduce signal quality & Availability & Delay, loss, $\sigma_k$, CCTS decay & RF propagation and antenna effects are abstracted \\
+Replay/delay & Deliver stale but previously valid packets & Freshness/\allowbreak integrity & $\tau_k$, $q_k$, packet age, state mismatch & Perfectly timed replay with bounded mismatch is harder \\
+Malicious command & Inject valid-looking commands toward obstacles & Integrity/safety & Command feasibility, shield correction/rejection & CCTS alone may miss plausible unsafe commands \\
+Credential compromise & Preserve authentication metadata for unsafe packets & Integrity & Shield and recovery must contain physical risk & No cloud-infrastructure recovery guarantee \\
+\bottomrule
+\end{tabular}%
+}

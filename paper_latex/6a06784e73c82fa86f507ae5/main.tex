@@ -1,0 +1,88 @@
+\documentclass[acmsmall,review,anonymous]{acmart}
+
+\usepackage{tikz}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+%% ACM Journal Configuration
+\acmJournal{TCPS}
+\acmYear{2025}
+\acmVolume{0}
+\acmNumber{0}
+\acmArticle{1}
+\acmMonth{0}
+\acmDOI{XXXXXXX.XXXXXXX}
+
+\begin{document}
+
+\title{Cyber-Physical Safety Capsule for Cloud-Controlled UAVs Under Availability and Integrity Attacks}
+
+%% Anonymous submission for double-blind review.
+%% Real author information is suppressed by the 'anonymous' class option.
+\author{Anonymous Authors}
+\affiliation{%
+  \institution{Anonymous Institution}
+  \city{Anonymous City}
+  \country{Anonymous Country}
+}
+\email{anonymous@anonymous.com}
+
+\renewcommand{\shortauthors}{Anonymous et al.}
+
+\input{sections/abstract_complete}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10002978.10002991.10002993</concept_id>
+<concept_desc>Security and privacy~Cyber-physical systems security</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010520.10010553.10010562</concept_id>
+<concept_desc>Computer systems organization~Cyber-physical systems</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+<concept>
+<concept_id>10003033.10003083.10003095</concept_id>
+<concept_desc>Networks~Cloud computing</concept_desc>
+<concept_significance>100</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Security and privacy~Cyber-physical systems security}
+\ccsdesc[300]{Computer systems organization~Cyber-physical systems}
+\ccsdesc[100]{Networks~Cloud computing}
+
+\keywords{cloud robotics, cloud-controlled UAVs, control barrier functions, cyber-physical security, denial-of-service attacks, dependability, jamming, runtime assurance, safe recovery, secure re-handover, UAV cybersecurity}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/system_model}
+\input{sections/threat_model}
+\input{sections/proposed_method}
+\input{sections/theoretical_analysis}
+\input{sections/experimental_setup_complete}
+\input{sections/results_complete}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+%% --- Supplementary Material Note ---
+\section*{Supplementary Material}
+Supplementary appendices containing per-scenario confidence intervals, CCTS ROC and threshold analysis, ablation study, sensitivity sweeps, re-handover accounting and stress tests, runtime component statistics, 3D double-integrator validation, simplified nonlinear-attitude quadrotor validation, CUSUM baseline comparison, false-command trajectory analysis, per-weight sensitivity and component ablation, re-handover liveness analysis, and full reproducibility notes are available in the online supplementary document accompanying this article.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

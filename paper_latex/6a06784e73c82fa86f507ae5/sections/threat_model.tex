@@ -1,0 +1,43 @@
+\section{Threat Model}
+\label{sec:threat}
+The attacker targets the cloud-control channel and cloud-side command availability. The onboard dynamics, local state estimator, static map, and low-level actuator interface are not directly compromised. This scope matches the research question: how an onboard cyber-physical capsule should respond when the remote command loop is unavailable, stale, delayed, replayed, or malicious.
+
+The simulator instantiates six attack classes. A denial-of-service (DoS) attack drops cloud packets over a configured interval. A jamming attack increases packet loss, delay, and jitter while degrading $\sigma_k$. A replay attack resends previously valid packets with stale timestamps or non-monotone sequence numbers. A false-command attack injects commands that are dynamically plausible but physically unsafe, including obstacle-directed acceleration. A delay attack delivers otherwise valid commands late. A cloud outage makes the remote controller unavailable for an extended interval.
+
+Table~\ref{tab:adversary_model} summarizes the adversary capabilities, affected security properties, capsule observables, and residual risks. Table~\ref{tab:attack_params} lists the quantitative channel parameters used per attack class in the simulator. The adversary is bounded in three ways. First, it does not directly overwrite the onboard CPS-Capsule, local state estimate, static obstacle map, or low-level actuator interface. Second, it cannot physically move obstacles or violate the modeled acceleration and velocity limits except through commands that the onboard vehicle may accept. Third, it does not break the onboard recovery certificate; the attack surface is the remote command loop and its metadata. These assumptions intentionally focus the analysis on resilient authority management rather than full-stack cloud intrusion response.
+
+\begin{table*}[!tbp]
+\caption{Formal Adversary Model and Residual Risks}
+\label{tab:adversary_model}
+\centering
+\input{tables/adversary_model.tex}
+\end{table*}
+
+\begin{table}[!tbp]
+\caption{Quantitative Channel Parameters per Attack Class}
+\label{tab:attack_params}
+\centering
+\resizebox{\linewidth}{!}{%
+\scriptsize
+\begin{tabular}{llll}
+\toprule
+Attack & Loss prob. & Extra delay (s) & Signal quality \\
+\midrule
+Nominal   & 0.02 & 0.00 & 0.96 \\
+DoS       & 1.00 & --   & 0.05 \\
+Jamming   & 0.65 & 0.45 & 0.22 \\
+Replay    & 0.02 & 0.00 & 0.96 (stale seq.) \\
+False cmd & 0.02 & 0.00 & 0.96 (injected cmd) \\
+Delay     & 0.02 & 1.15 & 0.88 \\
+Outage    & 1.00 & --   & 0.00 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The attacker may sometimes preserve authentication metadata, representing credential compromise, malicious cloud-side software, or a channel abstraction above cryptographic verification. Consequently, authentication is necessary but insufficient: stale-yet-authentic packets, unsafe authenticated commands, and premature return to cloud authority remain hazardous. The CPS-Capsule is not intended to replace cryptographic or RF-layer defenses; it is an onboard runtime-assurance layer that reasons about command trust and physical safety before a command reaches the dynamics.
+
+From a security perspective, the capsule therefore provides fail-operational containment rather than cryptographic prevention. Availability attacks are converted into local recovery or safe timeout decisions; freshness and replay attacks are detected through sequence, timestamp, delay, and state-consistency scores; and malicious commands are either down-scored by CCTS or rejected by the safety filter. A fully authenticated but physically plausible malicious command remains the hardest case, and the paper treats the safety shield and recovery transfer as the required physical backstop.
+
+\subsection{Adaptive and Evasive Attack Discussion}
+The CCTS gate detects command untrustworthiness, not every cyberattack. An adaptive attacker may preserve authentication, use fresh timestamps, maintain monotone sequence numbers, keep delay within nominal bounds, and choose acceleration magnitudes below the feasibility threshold. Such a command can remain high-trust if it is dynamically plausible, even when it steers the UAV toward an obstacle. The S5 false-command scenario explicitly exercises this case by injecting authenticated, fresh, obstacle-directed commands. CPS-Capsule therefore separates three decisions: cyber-trust classification, physical command rejection, and recovery triggering. If CCTS misses an evasive command, the safety shield can still correct or reject it; if correction becomes too large or repeated, control authority transfers to certified recovery. This containment argument does not replace cryptographic authentication, RF anti-jamming, cloud intrusion detection, onboard map integrity, or estimator-security mechanisms.

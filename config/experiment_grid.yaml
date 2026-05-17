@@ -1,0 +1,47 @@
+methods:
+  - cloud_only
+  - conventional_failsafe
+  - auth_only
+  - obstacle_aware_failsafe
+  - shield_only
+  - trust_only
+  - simplex_backup
+  - robust_local_fallback
+  - emergency_landing_no_rehandover
+  - cusum_baseline
+  - cps_capsule
+  - ablation_no_trust
+  - ablation_no_shield
+  - ablation_no_recovery
+  - ablation_no_rehandover
+
+core_methods:
+  - cloud_only
+  - conventional_failsafe
+  - auth_only
+  - obstacle_aware_failsafe
+  - shield_only
+  - trust_only
+  - simplex_backup
+  - robust_local_fallback
+  - emergency_landing_no_rehandover
+  - cusum_baseline
+  - cps_capsule
+
+paper_focus_scenarios:
+  - S2_dos
+  - S5_false_command
+  - S8_dense_dos
+  - S10_mixed
+
+default_scenarios:
+  - S1_nominal
+  - S2_dos
+  - S3_jamming
+  - S4_replay
+  - S5_false_command
+  - S6_delay
+  - S7_cloud_outage
+  - S8_dense_dos
+  - S9_low_battery_loss
+  - S10_mixed

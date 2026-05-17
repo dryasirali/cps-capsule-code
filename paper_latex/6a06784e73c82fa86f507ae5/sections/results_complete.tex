@@ -1,0 +1,82 @@
+\section{Results and Discussion}
+\label{sec:results}
+This section reports paired Monte Carlo results generated from the run-level, per-step runtime, and scenario-summary CSV files. All methods use the same scenarios, seeds, initial states, obstacle maps, and attack schedules. Table~\ref{tab:primary_results} aggregates attacked scenarios and Table~\ref{tab:outcome_taxonomy} separates exclusive outcomes; extended per-scenario, CCTS threshold, sensitivity, ablation, re-handover, runtime, 3D validation, and nonlinear-attitude quadrotor results are reported in the supplementary material.
+
+\subsection{Overall Safety and Mission Tradeoff}
+Across attacked scenarios, cloud-only control had a mean crash rate of 86.7\%, while CPS-Capsule had 0.0\%. CPS-Capsule preserved an average minimum clearance of 3.85~m. Fig.~\ref{fig:aggregate_panel} summarizes scenario-level rates, and Fig.~\ref{fig:trajectories} shows representative seed-0 DoS and mixed-attack trajectories. The representative seed was fixed before plotting by configuration, not selected after inspecting outcomes.
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/aggregate_performance_panel.pdf}
+\caption{Aggregate per-scenario rates and safety violations for representative methods. Scenarios are ordered S1--S10.}
+\label{fig:aggregate_panel}
+\end{figure*}
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/trajectory_major_scenarios.pdf}
+\caption{Representative seed-0 trajectories under (a) DoS and (b) mixed jamming/replay/malicious-command attacks. Dashed obstacle rings show the clearance margin.}
+\label{fig:trajectories}
+\end{figure*}
+
+The capsule is intentionally conservative: when the cloud loop is unavailable or untrustworthy, it may sacrifice the original mission objective to preserve clearance or complete recovery. The attacked-scenario mission-completion rate was 75.9\%, while exclusive safe incomplete outcomes occurred in 24.1\%. Fig.~\ref{fig:pareto} makes the tradeoff explicit. The emergency-landing baseline is also safe (0.0\% crash rate) but completes only 0.0\% of attacked missions, so its safety is obtained by largely abandoning the mission. CPS-Capsule targets a less trivial operating point: preserving mission progress when the cloud can be safely used and entering recovery when it cannot.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/mission_safety_pareto.pdf}
+\caption{Mission-safety tradeoff across attacked scenarios. Lower crash rate and higher mission completion are preferred; emergency landing is safe but mission-sacrificing.}
+\label{fig:pareto}
+\end{figure}
+
+Table~\ref{tab:outcome_taxonomy} resolves binary success/crash ambiguity. A run is assigned in priority order to crash, mission complete, safe landing, safe recovery, safe timeout, or other safe incomplete behavior, so categories sum to 100\% within each method. Detailed per-scenario confidence intervals are reported in the supplementary material.
+
+\subsection{Trust, Shielding, and Recovery Behavior}
+Fig.~\ref{fig:trust_shield} shows the CCTS, obstacle clearance, and shield actions in the mixed attack. The trust score reacts to stale timestamps, non-monotone sequences, delay, signal degradation, and state mismatch. The S5 false-command scenario is intentionally CCTS-evasive in part: the attacker preserves authentication and sends fresh, monotone, dynamically plausible commands. Thus CCTS alone can fail, while the safety shield rejects or corrects obstacle-directed commands and can trigger recovery when the correction is too large. Table~\ref{tab:shield_breakdown} separates barrier-level interventions from velocity clips, and Table~\ref{tab:unsafe_acceptance} reports the resulting unsafe-command acceptance rate after the shield/recovery decision.
+
+The held-out CCTS ROC and threshold analysis (supplementary material) treats adverse packet/\allowbreak channel samples as positives and nominal delivered samples as negatives. The trusted gate achieved TPR 82.0\%, FPR 0.2\%, and \textbf{FNR 18.0\%} on 80763 held-out samples (AUC 0.943). The 18\% miss rate at the CCTS layer is expected by design: CCTS is the first-line filter, not the sole safety mechanism. The safety shield (Proposition~2) provides the physical backstop for packets that CCTS passes. The trajectory-level false-command analysis (supplementary material) confirms that all accepted false-command samples (the 8.6\%) maintained obstacle clearance above $d_{\min}$, validating the two-layer containment argument. CCTS is a cyber-physical command-trust gate, not a cryptographic detector.
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/trust_shield_mixed.pdf}
+\caption{CPS-Capsule mixed-attack response: CCTS thresholds, obstacle clearance with required minimum line, and safety-shield interventions.}
+\label{fig:trust_shield}
+\end{figure*}
+
+In the default attack schedule, restored-link packets usually satisfy the CCTS, state-mismatch, and shield gates; therefore, the re-handover accounting (supplementary material) mainly demonstrates that the state machine completes blended re-handover after gate opening, not that all possible post-attack returns are safe. The protocol stress tests (supplementary material) add stale-state, obstacle-directed-return, and intermittent-jamming cases, where the same re-handover gate rejects or aborts unsafe return opportunities.
+
+The ablation study (supplementary material) shows that removing trust verification increases susceptibility to replay, delay, and malicious-but-plausible commands; removing the shield weakens protection against CCTS-evasive unsafe commands; removing certified recovery converts path-checked recovery into local holding; and removing re-handover restores cloud authority aggressively after transient attacks. A high CCTS false-negative rate in S5 is expected because S5 intentionally preserves authentication, freshness, sequence monotonicity, delay, and plausible command magnitude. This demonstrates that metadata trust alone is insufficient; the safety shield and recovery trigger determine whether an unsafe command reaches the plant. In S5, the unsafe-command acceptance rate after shielding/recovery is 8.6\% for CPS-Capsule versus 83.3\% for the no-shield ablation.
+
+\begin{sloppypar}
+Sensitivity sweeps over attack severity and capsule parameters, and per-weight and per-component CCTS sensitivity results, are reported in the supplementary material. The 3D double-integrator validation and the simplified nonlinear-attitude quadrotor validation (supplementary material) are boundary checks: they cover several availability/integrity cases while exposing residual mixed-attack failures under attitude lag; they are not PX4/ArduPilot SITL, hardware-in-the-loop, or flight-test evidence.
+\end{sloppypar}
+
+\subsection{Runtime Feasibility}
+Raw per-step desktop Python profiling for CPS-Capsule gives median/P95/P99 step times of 0.071, 0.155, and 0.169~ms. The mean is larger than the 99th percentile (1.043~ms) because a small number of roadmap recovery-planning calls create rare but large outliers; most steps reuse existing recovery state or perform lightweight tracking. In the raw logs, 667 of 162270 CPS-Capsule steps exceed 10~ms and 666 exceed 100~ms, with maximum 417.2~ms. These timings are useful for algorithmic profiling but are not embedded real-time certification evidence. Full component-level runtime statistics are reported in the supplementary material.
+
+\begin{table*}[!tbp]
+\caption{Primary attacked-scenario aggregate metrics. Attacked scenarios exclude S1 nominal. Safe incomplete is an exclusive non-crash, non-mission outcome.}
+\label{tab:primary_results}
+\centering
+\input{tables/primary_metrics.tex}
+\end{table*}
+
+\begin{table*}[!tbp]
+\caption{Exclusive Outcome Taxonomy for Attacked Scenarios. Safe incomplete combines safe landing, safe recovery, safe timeout, and other safe incomplete outcomes; categories sum to 100\% per method.}
+\label{tab:outcome_taxonomy}
+\centering
+\input{tables/outcome_taxonomy.tex}
+\end{table*}
+
+\begin{table}[!tbp]
+\caption{CPS-Capsule Shield-Action Breakdown. Barrier interventions exclude pure velocity saturation.}
+\label{tab:shield_breakdown}
+\centering
+\input{tables/shield_breakdown.tex}
+\end{table}
+
+\begin{table*}[!tbp]
+\caption{CCTS-Evasive False-Command Containment. Unsafe accepted denotes false-command samples that remained obstacle-directed after the shield/recovery decision.}
+\label{tab:unsafe_acceptance}
+\centering
+\input{tables/unsafe_command_acceptance.tex}
+\end{table*}

@@ -1,0 +1,146 @@
+\section{Cyber-Physical Safety Capsule}
+\label{sec:method}
+The CPS-Capsule is an onboard supervisory controller that sits between the cloud-command stream and the flight dynamics. It has six operating modes:
+\textsc{Cloud-Normal},
+\textsc{Cloud-Suspicious},
+\textsc{Local-Backup},
+\textsc{Certified-Recovery},
+\textsc{Emergency-Land}, and
+\textsc{Secure-Rehandover}.
+At each step, the capsule computes a trust score, checks physical safety, selects an authority mode, and logs the decision components for audit.
+
+\begin{algorithm}[!tbp]
+\caption{CPS-Capsule Runtime Logic (Step $k$)}
+\label{alg:cps_capsule}
+\begin{algorithmic}[1]
+\REQUIRE State $\bm{x}_k$, packet $m_k$, environment $\mathcal{E}$, battery $b_k$
+\STATE $S_k,\,\mathrm{label}_k \leftarrow \textsc{CCTS}(m_k,\bm{x}_k,t_k)$ \hfill\COMMENT{Alg.~\ref{alg:ccts}}
+\STATE $\bm{u}_k^s \leftarrow \textsc{Shield}(\bm{x}_k,\, m_k{.}\bm{u}^c)$; obtain $\mathrm{rejected}_k$ \hfill\COMMENT{Alg.~\ref{alg:shield}}
+\IF{$m_k=\varnothing$ \OR $\mathrm{label}_k = \texttt{untrusted}$ \OR $b_k < b_{\mathrm{crit}}$ \OR $\mathrm{rejected}_k$}
+    \STATE Enter \textsc{Certified-Recovery} or \textsc{Emergency-Land}
+    \STATE $\bm{u}_k \leftarrow \textsc{RecoveryTrack}(\bm{x}_k)$ filtered through shield
+\ELSIF{system degraded \AND $\mathrm{label}_k = \texttt{trusted}$}
+    \STATE $\lambda_k \leftarrow \textsc{RehandoverGate}(\bm{x}_k,m_k,S_k,\mathrm{rejected}_k)$
+    \STATE $\bm{u}_k \leftarrow (1-\lambda_k)\,\bm{u}_k^r + \lambda_k\,\bm{u}_k^s$ \hfill\COMMENT{Eq.~\eqref{eq:blend}}
+\ELSIF{$\mathrm{label}_k = \texttt{suspicious}$}
+    \STATE $\bm{u}_k^{\mathrm{loc}} \leftarrow \textsc{LocalBackup}(\bm{x}_k)$
+    \STATE $\bm{u}_k \leftarrow 0.5\,\bm{u}_k^s + 0.5\,\bm{u}_k^{\mathrm{loc}}$
+\ELSE
+    \STATE $\bm{u}_k \leftarrow \bm{u}_k^s$ \hfill\COMMENT{\textsc{Cloud-Normal}}
+\ENDIF
+\RETURN $\bm{u}_k$, mode, trust components, shield diagnostics
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[!tbp]
+\caption{CCTS Evaluation}
+\label{alg:ccts}
+\begin{algorithmic}[1]
+\REQUIRE Packet $m_k$ (or $\varnothing$), state $\bm{x}_k$, time $t_k$
+\IF{$m_k = \varnothing$}
+    \RETURN $S_k=0$, label $= \texttt{unavailable}$
+\ENDIF
+\STATE $s_{\mathrm{auth}} \leftarrow \mathbb{I}[m_k{.}a_k{=}1 \wedge \neg\mathrm{corrupted}]$
+\STATE $s_{\mathrm{fresh}} \leftarrow \operatorname{clip}_{[0,1]}(1-(t_k-m_k{.}\tau_k)/T_{\mathrm{fresh}})$
+\STATE $s_{\mathrm{seq}} \leftarrow \mathbb{I}[m_k{.}q_k > q_{k-1}^{\max}]$; update $q^{\max}$
+\STATE $s_{\mathrm{delay}} \leftarrow \operatorname{clip}_{[0,1]}(1-m_k{.}\ell_k/T_{\mathrm{delay}})$
+\STATE $s_{\mathrm{loss}} \leftarrow 1 - \bar{\ell}_{N_h}$ \hfill\COMMENT{sliding-window loss rate}
+\STATE $s_{\mathrm{mag}} \leftarrow \operatorname{clip}_{[0,1]}(1 - \max(0,\|m_k{.}\bm{u}^c\|-\rho u_{\max})/(\rho u_{\max}))$
+\STATE $\hat{\bm{x}}_{k+1}^{\mathrm{loc}} \leftarrow f_d(\bm{x}_k,m_k{.}\bm{u}^c)$; \quad $\Delta \leftarrow \|m_k{.}\hat{\bm{x}}^c - \hat{\bm{x}}_{k+1}^{\mathrm{loc}}\|_2$
+\STATE $s_{\mathrm{dyn}} \leftarrow \exp(-\Delta/\eta_x)$
+\STATE $s_{\mathrm{sig}} \leftarrow \operatorname{clip}_{[0,1]}(m_k{.}\sigma_k)$
+\STATE $S_k \leftarrow \sum_{i} w_i s_{i,k}$
+\STATE label $\leftarrow$ \texttt{trusted} if $S_k\geq\theta_T$; \texttt{suspicious} if $S_k\geq\theta_S$; else \texttt{untrusted}
+\RETURN $S_k$, label, $(s_i)_{i=1}^{8}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[!tbp]
+\caption{CBF-Inspired Projection Shield}
+\label{alg:shield}
+\begin{algorithmic}[1]
+\REQUIRE State $\bm{x}_k=(\bm{p}_k,\bm{v}_k)$, nominal command $\bm{u}_k^n$, environment $\mathcal{E}$
+\STATE $\bm{u} \leftarrow \Pi_{\mathcal{U}}(\bm{u}_k^n)$ \hfill\COMMENT{clip to $\mathcal{U}$}
+\FOR{each obstacle $j$}
+    \STATE $h_j \leftarrow \|\bm{p}_k-\bm{c}_j\|_2^2-(r_j+d_{\min})^2$; \quad $\bm{a}_j \leftarrow 2(\bm{p}_k-\bm{c}_j)\Delta t$
+    \STATE $b_j \leftarrow -\gamma h_j - 2(\bm{p}_k-\bm{c}_j)^\top \bm{v}_k$
+    \IF{$\bm{a}_j^\top \bm{u} < b_j$}
+        \STATE $\bm{u} \leftarrow \bm{u} + \frac{b_j - \bm{a}_j^\top \bm{u}}{\bm{a}_j^\top \bm{a}_j} \bm{a}_j$ \hfill\COMMENT{half-space projection}
+        \STATE $\bm{u} \leftarrow \Pi_{\mathcal{U}}(\bm{u})$
+    \ENDIF
+\ENDFOR
+\STATE Enforce geofence constraints analogously
+\STATE $\bm{u} \leftarrow \Pi_{\mathcal{V}}(\bm{v}_k,\bm{u})$ \hfill\COMMENT{velocity limit}
+\STATE $\bm{p}_{k+1}^{\mathrm{pred}} \leftarrow \bm{p}_k + (\bm{v}_k + \bm{u}\Delta t)\Delta t$
+\IF{$d(\bm{p}_{k+1}^{\mathrm{pred}},\mathcal{O}) < d_{\min}$}
+    \STATE $\bm{u} \leftarrow \bm{u} + \textsc{Repulse}(\bm{p}_k,\mathcal{O})$; \quad $\bm{u} \leftarrow \Pi_{\mathcal{U}}(\bm{u})$
+\ENDIF
+\STATE $\mathrm{rejected} \leftarrow (d_{\min,\mathrm{pred}} < d_{\mathrm{emg}})$ \OR $(\|\bm{u} - \bm{u}_k^n\|_2 > \delta_r \wedge \mathrm{safety\text{-}critical})$
+\RETURN $\bm{u}$, $\mathrm{rejected}$, violated constraints
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Trust-Aware Command Verification}
+\label{sec:trust}
+For a delivered packet $m_k$, the Cloud Command Trust Score (CCTS) is a convex combination of interpretable component scores:
+\begin{equation}
+    S_k=\sum_{i=1}^{8} w_i s_{i,k},\qquad
+    w_i\geq0,\quad \sum_i w_i=1,\quad s_{i,k}\in[0,1].
+    \label{eq:ccts}
+\end{equation}
+The implementation uses the following components:
+\begin{align}
+s_{\mathrm{auth}} &= \mathbb{I}[a_k=1\ \mathrm{and\ not\ corrupted}],\\
+s_{\mathrm{fresh}} &= \operatorname{clip}_{[0,1]}(1-\frac{\max(0,t_k-\tau_k)}{T_{\mathrm{fresh}}}),\\
+s_{\mathrm{seq}} &= \mathbb{I}[q_k>q_{k-1}^{\max}],\\
+s_{\mathrm{delay}} &= \operatorname{clip}_{[0,1]}(1-\frac{\ell_k}{T_{\mathrm{delay}}}),\\
+s_{\mathrm{loss}} &= 1-\frac{1}{N_h}\sum_{r=k-N_h+1}^{k}\mathbb{I}[m_r=\varnothing],\\
+s_{\mathrm{mag}} &= \operatorname{clip}_{[0,1]}(1-\frac{\max(0,\|\bm{u}_k^c\|-\rho u_{\max})}{\rho u_{\max}}),\\
+s_{\mathrm{dyn}} &= \exp(-\frac{\|\hat{\bm{x}}_{k+1}^c-f_d(\bm{x}_k,\bm{u}_k^c)\|_2}{\eta_x}),\\
+s_{\mathrm{sig}} &= \operatorname{clip}_{[0,1]}(\sigma_k),
+\end{align}
+where $\operatorname{clip}_{[0,1]}(\cdot)$ denotes clipping to $[0,1]$, $N_h$ is the packet-loss history window, $\rho$ is the command-magnitude tolerance factor, $f_d$ is the onboard one-step discrete dynamics predictor, and $\eta_x$ is the state-mismatch scale. The sequence score uses the largest previously accepted sequence value $q_{k-1}^{\max}$; under packet loss the value is unchanged, while replayed or delayed packets with $q_k\leq q_{k-1}^{\max}$ receive zero sequence score. Freshness uses the packet age $t_k-\tau_k$ and assumes bounded cloud/UAV clock synchronization error; clock drift is a deployment limitation. Missing packets are labeled unavailable and assigned $S_k=0$ except for the logged loss-history state. The freshness score assumes bounded cloud--UAV clock synchronization error; specifically, the freshness horizon $T_{\mathrm{fresh}}=1.2$~s must exceed the maximum clock-offset error $\epsilon_c$ by at least the one-way channel delay: $T_{\mathrm{fresh}} > \ell_{\max} + \epsilon_c$. For the nominal channel with $\ell_{\max}\approx0.3$~s (base+jitter), this allows up to $\approx 0.9$~s of clock drift before freshness discrimination fails. GPS-denied environments with NTP-jitter above this budget would require a tighter freshness horizon or a dedicated time-synchronization protocol; this is a deployment limitation discussed in Section~\ref{sec:limitations}. Packets are trusted when $S_k\geq\theta_T$, suspicious when $\theta_S\leq S_k<\theta_T$, and untrusted otherwise. The default thresholds are $\theta_T=0.75$ and $\theta_S=0.45$; they are fixed before held-out evaluation and sensitivity sweeps vary them to test robustness.
+
+\subsection{Safety Shield and Certified Recovery}
+\label{sec:shield-recovery}
+The capsule's physical safety layer has two coupled components: a CBF-inspired projection filter that corrects or rejects unsafe cloud commands step-by-step, and a certified recovery planner that replaces cloud authority with a path-checked local controller when trust is insufficient.
+
+\subsubsection{CBF-Inspired Safety Filtering}
+The safety shield receives a nominal command $\bm{u}_k^n$ and returns a command close to $\bm{u}_k^n$ that respects one-step dynamic and geometric constraints. For obstacle $j$ with center $\bm{c}_j$ and protected radius $r_j+d_{\min}$, define
+\begin{equation}
+    h_j(\bm{x}_k)=\|\bm{p}_k-\bm{c}_j\|_2^2-(r_j+d_{\min})^2 .
+\end{equation}
+The desired discrete barrier condition is
+\begin{equation}
+    h_j(\bm{x}_{k+1})-(1-\gamma)h_j(\bm{x}_k)\geq0,\quad \gamma\in(0,1].
+    \label{eq:discrete_barrier}
+\end{equation}
+Because the simulator prioritizes lightweight reproducibility, the default experiments use a deterministic projection fallback. The code also exposes an optional cvxpy CBF-QP backend when cvxpy is installed; the reported CSVs in this manuscript use the projection backend unless otherwise stated. Let $\bm{x}_{k+1}^{n}$ be the next state predicted from $\bm{u}_k^n$, and let $\bm{B}_p$ map a command perturbation $\Delta \bm{u}$ into next position under the unclipped double-integrator model. With the update in \eqref{eq:velocity_update}--\eqref{eq:position_update} and before velocity clipping, $\bm{B}_p=\Delta t^2 \bm{I}_2$; clipping is handled separately by the projection fallback. The optional CBF-QP version solves
+\begin{align}
+    \min_{\bm{u}\in\mathbb{R}^2}\quad & \|\bm{u}-\bm{u}_k^n\|_2^2 \label{eq:shield_qp}\\
+    \mathrm{s.t.}\quad
+    & \bm{u}\in\mathcal{U},\quad \bm{v}_k+\Delta t \bm{u}\in\mathcal{V}, \nonumber\\
+    & h_j(\bm{x}_{k+1}^{n})+\nabla h_j(\bm{x}_{k+1}^{n})^\top \bm{B}_p(\bm{u}-\bm{u}_k^n) \nonumber\\
+    &\quad\quad\geq (1-\gamma)h_j(\bm{x}_k),\quad \forall j, \nonumber\\
+    & \bm{p}_{k+1}\in\mathcal{F}\ominus d_{\min}. \nonumber
+\end{align}
+When a QP backend is unavailable, the code clips acceleration and velocity, applies obstacle and geofence projection corrections, and rejects the command if the required correction exceeds a configured threshold or if the predicted state remains unsafe. The paper therefore refers to the implemented shield as CBF-inspired safety filtering, not as a formal continuous-time CBF certificate.
+
+\subsubsection{Certified Recovery}
+When cloud trust is unavailable, untrusted, or physically unsafe, the recovery module searches a grid roadmap to a recovery waypoint or landing zone. A path $P=(\bm{p}_0,\ldots,\bm{p}_N)$ is certified when all four conditions hold:
+\begin{enumerate}
+    \item every waypoint and sampled segment point is inside $\mathcal{F}$ with margin;
+    \item every sampled point has obstacle clearance at least $d_{\min}$;
+    \item each segment length is feasible under the velocity and acceleration limits used by the local controller;
+    \item the terminal point lies in a safe recovery or landing set.
+\end{enumerate}
+If no certified path exists, the capsule attempts an emergency landing at the nearest certified landing zone; otherwise it commands a controlled hold while preserving clearance.
+
+\subsection{Secure Re-Handover}
+\label{sec:rehandover}
+The capsule does not immediately restore cloud authority when packets return. Re-handover begins only after the system has been in a degraded mode and then observes $N_T$ consecutive trusted packets. It also requires bounded cloud-state mismatch, bounded vehicle speed, and a cloud command that passes the safety filter. During the transition, the applied command is
+\begin{equation}
+    \bm{u}_k=(1-\lambda_k)\bm{u}_k^r+\lambda_k \bm{u}_k^{c,s},
+    \label{eq:blend}
+\end{equation}
+where $\bm{u}_k^r$ is the local recovery command, $\bm{u}_k^{c,s}$ is the shielded cloud command, and $\lambda_k$ increases linearly from 0 to 1 over $T_{\mathrm{blend}}=25$ steps (2.5~s at $\Delta t=0.1$~s). The blend window serves two purposes: (i)~it limits the rate of change of the applied command, bounding the induced velocity perturbation to $\Delta\bm{u}_{\max}/T_{\mathrm{blend}}$ per step and reducing transient excursions toward obstacles during re-handover; (ii)~it is long enough for the safety shield to detect and abort blending if any intermediate command is unsafe, providing a multi-step safety backstop that a step-change transfer would not. The value $T_{\mathrm{blend}}=25$ is a configurable hyperparameter; the sensitivity sweep (supplementary material) confirms that the crash rate is robust to the choice of blend duration within the evaluated range. Failed state-mismatch or shield checks reset the gate. This design distinguishes CPS-Capsule from ordinary failsafes: control authority is returned only after communication trust, physical safety, and transition stability are jointly satisfied.

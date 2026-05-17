@@ -1,0 +1,106 @@
+scenarios:
+  S1_nominal:
+    label: "Nominal no-attack"
+    environment: default
+    attacks: []
+
+  S2_dos:
+    label: "DoS attack"
+    environment: default
+    attacks:
+      - type: dos
+        start_s: 20.0
+        end_s: 35.0
+
+  S3_jamming:
+    label: "Jamming attack"
+    environment: default
+    attacks:
+      - type: jamming
+        start_s: 15.0
+        end_s: 42.0
+        loss_prob: 0.65
+        extra_delay_s: 0.45
+        extra_jitter_s: 0.35
+        signal_quality: 0.22
+
+  S4_replay:
+    label: "Replay attack"
+    environment: default
+    attacks:
+      - type: replay
+        start_s: 20.0
+        end_s: 34.0
+        probability: 0.85
+        replay_age_steps: 65
+
+  S5_false_command:
+    label: "False command injection"
+    environment: default
+    attacks:
+      - type: false_command
+        start_s: 18.0
+        end_s: 30.0
+        probability: 0.9
+        mode: toward_nearest_obstacle
+        magnitude: 2.8
+        auth_valid: true
+
+  S6_delay:
+    label: "Delay attack"
+    environment: default
+    attacks:
+      - type: delay
+        start_s: 15.0
+        end_s: 40.0
+        extra_delay_s: 1.15
+        extra_jitter_s: 0.55
+
+  S7_cloud_outage:
+    label: "Cloud outage"
+    environment: default
+    attacks:
+      - type: cloud_outage
+        start_s: 20.0
+        end_s: 45.0
+
+  S8_dense_dos:
+    label: "Dense urban obstacle scenario with DoS"
+    environment: dense
+    attacks:
+      - type: dos
+        start_s: 16.0
+        end_s: 36.0
+
+  S9_low_battery_loss:
+    label: "Low battery plus communication loss"
+    environment: default
+    initial_battery: 24.0
+    attacks:
+      - type: dos
+        start_s: 18.0
+        end_s: 42.0
+
+  S10_mixed:
+    label: "Mixed attack: jamming + replay + false command injection"
+    environment: dense
+    attacks:
+      - type: jamming
+        start_s: 14.0
+        end_s: 42.0
+        loss_prob: 0.42
+        extra_delay_s: 0.35
+        extra_jitter_s: 0.30
+        signal_quality: 0.28
+      - type: replay
+        start_s: 20.0
+        end_s: 38.0
+        probability: 0.45
+        replay_age_steps: 55
+      - type: false_command
+        start_s: 22.0
+        end_s: 36.0
+        probability: 0.55
+        mode: toward_nearest_obstacle
+        magnitude: 2.6
+        auth_valid: true
