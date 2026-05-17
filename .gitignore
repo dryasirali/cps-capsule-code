@@ -43,6 +43,12 @@ Thumbs.db
 *.swp
 *~
 
+# LaTeX paper review/debug images and compiled PDFs (generated during editing)
+paper_latex/**/*.png
+paper_latex/**/*.ppm
+paper_latex/**/main.pdf
+paper_latex/**/supplementary.pdf
+
 # Submission planning documents (internal, not for anonymous repo)
 submission_plan.*
 plan_pg-*.png
