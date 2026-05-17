@@ -43,7 +43,8 @@ Thumbs.db
 *.swp
 *~
 
-# LaTeX paper review/debug images and compiled PDFs (generated during editing)
+# LaTeX paper review/debug images, stray copies, and compiled PDFs
+paper_latex/*/appendices_complete.tex
 paper_latex/**/*.png
 paper_latex/**/*.ppm
 paper_latex/**/main.pdf
