@@ -210,9 +210,6 @@ The paper build first tries `paper/main.pdf`; if an open PDF viewer locks that f
 
 If `IEEEtran.cls` is not installed locally, install a TeX distribution package that includes IEEEtran, or compile on Overleaf using the generated `paper/` folder. The top-level `python run_all.py` command attempts this compilation automatically.
 
-## Submission Notes
-
-This repository accompanies a double-blind submission to ACM Transactions on Cyber-Physical Systems (ACM TCPS). The paper source is in `paper_latex/`. A permanent DOI will be added upon acceptance.
 
 ## Troubleshooting
 
