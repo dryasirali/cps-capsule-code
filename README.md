@@ -1,6 +1,6 @@
 # Cyber-Physical Safety Capsule for Cloud-Controlled UAVs
 
-This repository contains the reproducible simulation framework and experiment code for the ACM TCPS submission:
+This repository contains the reproducible simulation framework and experiment code:
 
 **Cyber-Physical Safety Capsule for Cloud-Controlled UAVs Under Availability and Integrity Attacks**
 
